@@ -1,6 +1,6 @@
 // Mode hors ligne : garde une copie de l'app sur le téléphone.
 // Changer VERSION à chaque mise à jour des fichiers.
-const VERSION = 'derive-v4';
+const VERSION = 'derive-v5';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

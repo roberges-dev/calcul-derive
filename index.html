@@ -48,9 +48,10 @@ input::-webkit-calendar-picker-indicator{display:none}
 input::-webkit-date-and-time-value{text-align:center}
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 input[type=number]{-moz-appearance:textfield}
-.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
-.chips button{min-height:44px;font-size:16px;white-space:nowrap;padding:0 2px}
-.dchips{grid-template-columns:1.25fr 1.25fr 1fr .8fr}
+.chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:6px}
+.chips button{min-height:46px;font-size:21px;white-space:nowrap;padding:2px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.chips button small{font:600 12px/1 Barlow,sans-serif;opacity:.85}
+.dchips{grid-template-columns:repeat(4,minmax(0,1fr)) 1.3fr}
 .chips button.on{background:var(--red);color:#fff}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .two .card{display:grid;gap:5px}
@@ -124,7 +125,7 @@ input[type=number]{-moz-appearance:textfield}
       </div>
     </div>
     <div class="chips dchips">
-      <button data-d="15">+15 minutes</button><button data-d="30">+30 minutes</button><button data-d="60">+1 heure</button><button id="dz">À zéro</button>
+      <button data-d="10" aria-label="Plus 10 minutes">+10<small>minutes</small></button><button data-d="15" aria-label="Plus 15 minutes">+15<small>minutes</small></button><button data-d="30" aria-label="Plus 30 minutes">+30<small>minutes</small></button><button data-d="60" aria-label="Plus 1 heure">+1<small>heure</small></button><button id="dz">À zéro</button>
     </div>
   </section>
 
@@ -142,9 +143,9 @@ const hhmm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
 const toMin=v=>{if(!v)return null;const[h,m]=v.split(':').map(Number);return h*60+m};
 const pl=(n,w)=>n+' '+w+(n>1?'s':'');
 const fmtDur=t=>pl(Math.floor(t/60),'heure')+' '+pl(t%60,'minute');
-const PRE=[0.5,1,2,3];
+const PRE=[0.5,1,1.5,2,2.5,3];
 
-$('presets').innerHTML=PRE.map(p=>`<button data-c="${p}">${String(p).replace('.',',')} nœud${p>1?'s':''}</button>`).join('');
+$('presets').innerHTML=PRE.map(p=>`<button data-c="${p}" aria-label="${String(p).replace('.',',')} nœud${p>1?'s':''}">${String(p).replace('.',',')}<small>nœud${p>1?'s':''}</small></button>`).join('');
 
 function speed(){const v=parseFloat(String(cur.value).replace(',','.'));return isFinite(v)&&v>0?v:0}
 
